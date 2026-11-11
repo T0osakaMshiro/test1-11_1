@@ -1,49 +1,48 @@
 package leetcode;
 
-/**
- * 力扣 67 · 二进制求和
- * 注意：逻辑原样迁移自旧文件 leco4.java，尚未修复（当前会数组越界），单独一轮再改。
- */
-public class Lc0067AddBinary {
 
-    public String count(String a, String b) {
-        int max = b.length();
-        int min = a.length();
+public class Lc0067AddBinary {
+    public static void main(String[] args){
+        Lc0067AddBinary s = new Lc0067AddBinary();
+        System.out.println(s.addBinary("1111111111", "1"));       // 期望 10000000000
+        System.out.println(s.addBinary("1010", "1011"));  // 期望 10101
+        System.out.println(s.addBinary("0", "0"));        // 期望 0
+        System.out.println(s.addBinary("1", "11"));
+    }
+
+    public String addBinary(String a, String b) {
+
+        while(a.length()<b.length()){
+            a = '0'+ a ;
+        }
+        while(b.length()<a.length()){
+            b = '0'+ b ;
+        }
+        int[] arr = new int[a.length()];
         int sign = 0;
-        if (a.length() > b.length()) {
-            max = a.length();
-            min = b.length();
-            sign = 1;
-        }
-        int[] arr = new int[max + 1];
-        for (int i = min + 1; i <= max; i++) {
-            arr[max - i] += a.charAt(a.length() - 1 - i) + b.charAt(b.length() - 1 - i) - '0' - '0';
-            if (arr[max - i] >= 2) {
-                arr[max - i] = arr[max - i] % 2;
-                arr[max - i - 1]++;
-            }
-        }
-        for (int i = 0; i <= min; i++) {
-            if (sign == 0) {
-                arr[max - i] += b.charAt(b.length() - 1 - i) - '0';
-            } else {
-                arr[max - i] += a.charAt(a.length() - 1 - i) - '0';
-            }
-            if (arr[max - i] >= 2) {
-                arr[max - i] = arr[max - i] % 2;
-                arr[max - i - 1]++;
+        for(int i = a.length()-1; i>=0 ;i--){
+            arr[i] += a.charAt(i)+b.charAt(i)-'0'-'0';
+            if(arr[i]>=2){
+                arr[i] = arr[i]%2;
+                if(i == 0){
+                    sign = 1;
+                }
+                else{
+                    arr[i-1]+=1;
+                }
             }
         }
         StringBuilder sb = new StringBuilder();
-        int i;
-        if (arr[0] == 0) {
-            i = 1;
-        } else {
-            i = 0;
+        for(int v :arr){
+            sb.append(v);
         }
-        for (; i < max + 1; i++) {
-            sb.append(arr[i]);
+        String s = sb.toString();
+        if(sign ==1){
+            s ='1'+s;
         }
-        return sb.toString();
+
+        return s;
+
     }
+
 }
