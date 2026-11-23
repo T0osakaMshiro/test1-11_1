@@ -1,5 +1,12 @@
 package leetcode;
 
+/*
+ * LeetCode 67. 二进制求和（简单）
+ * 题意：给两个二进制字符串 a 和 b，返回它们相加之和的二进制字符串。
+ * 示例："11"+"1" → "100"；"1010"+"1011" → "10101"；"0"+"0" → "0"
+ * 注意：长度不等要先补前导 0；进位可能一直传到最高位之外；不能转成数字做（会溢出）。
+ */
+
 
 public class Lc0067AddBinary {
     public static void main(String[] args){

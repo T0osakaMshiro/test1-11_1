@@ -1,5 +1,12 @@
 package leetcode;
 
+/*
+ * LeetCode 1480. 一维数组的动态和（简单）
+ * 题意：返回数组的前缀和，runningSum[i] = nums[0] + ... + nums[i]。
+ * 示例：[1,2,3,4] → [1,3,6,10]；[3,1,2,10,1] → [3,4,6,16,17]
+ * 我的做法：一趟循环原地累加，O(n)/O(1)。
+ */
+
 import java.util.ArrayList;
 
 /**
