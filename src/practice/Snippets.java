@@ -88,6 +88,7 @@ public class Snippets {
     // list.remove(Integer.valueOf(v))   ⚠️ 删「值」必须装箱，否则按下标删
     // list.removeIf(x -> x % 2 == 0)    按条件删
     // list.clear()
+
     // list.subList(a, b)       子列表 [a,b) —— 是视图，改它会改原 list
     // Collections.sort(list)            升序
     // list.sort((a, b) -> b - a)        自定义降序
@@ -309,4 +310,79 @@ public class Snippets {
     //       状态机版和贪心版都对，对拍 20000 组随机用例验证过
     // 通用  main 里别把「会修改入参」的方法调两次（arr 已经变了，第二次算的是脏数据）
     // 通用  变量定义域 vs 遍历范围差一格 —— 这周出现 3 次，是最贵的错误类别
+
+    // ============================================================
+    // 十五、PriorityQueue（堆）—— 12/6 首次接触
+    // ============================================================
+    // 定义（默认小顶堆）
+    //   PriorityQueue<Integer> min = new PriorityQueue<>();
+    //   PriorityQueue<Integer> max = new PriorityQueue<>(Comparator.reverseOrder());
+    //
+    // 四件套
+    //   offer(x)  入堆      O(log n)
+    //   peek()    看堆顶    O(1)
+    //   poll()    弹堆顶    O(log n)（空堆返回 null）
+    //   size() / isEmpty()
+    //
+    // 坑1  for (int v : pq) 遍历出来【不是有序的】，只有堆顶确定
+    // 坑2  空堆 poll() 返回 null，拆箱会 NPE → 先 isEmpty()
+    // 坑3  (a, b) -> b - a 在极值会溢出 → 用 Comparator.reverseOrder() 或 Integer.compare(b, a)
+    // 用途  第 K 大：维护大小 k 的小顶堆，堆顶就是第 k 大（215）
+
+    // ============================================================
+    // 十六、Deque（栈 / 队列都用 ArrayDeque，别用 Stack / LinkedList）
+    // ============================================================
+    // 当栈（LIFO）—— 头部进、头部出
+    //   Deque<Character> st = new ArrayDeque<>();
+    //   push(x) / pop() / peek() / isEmpty()
+    //
+    // 当队列（FIFO）—— 尾部进、头部出
+    //   Deque<Integer> q = new ArrayDeque<>();
+    //   offer(x) / poll() / peek() / isEmpty()
+    //
+    // 坑1  pop() 空栈抛 NoSuchElementException，而 poll() 空队列返回 null —— 两个不一样！
+    // 坑2  ArrayDeque 不允许 null 元素，push(null) 直接 NPE
+    // 坑3  Queue<int[]> 存二维坐标：offer(new int[]{r, c})；取出 int[] p = q.poll()
+    // 用途  20 有效括号 / 102 层序遍历 / 200 岛屿 BFS / 94 中序迭代
+
+    // ============================================================
+    // 十七、二叉树（12/7–12/8 一次打通）
+    // ============================================================
+    // 节点：class TreeNode { int val; TreeNode left, right; }（提成顶层类，本地与平台一致）
+    //
+    // 遍历三件套 —— 只差 visit 放在哪
+    //   前序 根→左→右（visit / left / right）
+    //   中序 左→根→右（left / visit / right）
+    //   后序 左→右→根（left / right / visit）
+    //
+    // 递归三件套（比背遍历顺序重要）
+    //   终止：节点为 null —— 注意不是「列表为空」
+    //   拆：  左子树 + 右子树
+    //   合：  合并运算随题变 —— addAll（102）/ max+1（104）/ 交换（226）/ &&（100）
+    //
+    // 选形状的判据：输出是什么，决定怎么拆
+    //   输出「每层一个 list」     → 必须逐层（102）
+    //   输出「一个数」            → 子树递归，max 一合就完（104，三行）
+    //   输出「整棵子树的所有值」  → 小心 O(n²)（94 链状树），改容器式或迭代
+    //
+    // 两种范式
+    //   返回值式：List<List<Integer>> f(层)          每个调用返回自己的答案，父调用拼
+    //   容器式  ：void f(层, List out)              往调用者给的容器里写（相当于 C 的指针 out 参数）
+    //
+    // 坑1  getNode(s); 单独一行 = 返回值被丢弃 = 白调（纯函数必须接住）
+    // 坑2  if (root == null) 判的是【节点】；判【这一层为空】要用 isEmpty()
+    // 坑3  集合表示「没有更多」要返回空集合，不要返回 null（null 没法 addAll）
+    // 坑4  节点定义塞在某一题里 → 下一题复制出两套不兼容的类型（Lc0102.TreeNode ≠ Lc0104.TreeNode）
+
+    // ============================================================
+    // 十八、参数判空与异常（12/3、12/7 各栽一次）
+    // ============================================================
+    //   Objects.requireNonNull(obj, "obj 不能为 null");    // 抛 NPE
+    //   throw new IllegalArgumentException("参数不合法");  // 抛 IAE
+    //
+    // 坑  别写 if (obj != null) { requireNonNull(obj); }
+    //     —— 条件正好是「合法情况」，等于没检查（空转守卫）
+    //
+    // 判据  集合的「空」用空集合表示，不用 null
+    //      返回值只装「正常结果」，错误走异常
 }
