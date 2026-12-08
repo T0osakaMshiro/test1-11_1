@@ -1,4 +1,4 @@
-package practice;
+package practice.io;
 
 import java.io.IOException;
 import java.net.URI;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-public class File {
+public class FileBatchTool {
     public static void main(String[] args)throws Exception{
         Map<String,Integer> count = new HashMap<>();
         Path dir =Path.of("D:\\CODE\\IDE\\test1 11_1\\src");

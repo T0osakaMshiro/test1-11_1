@@ -1,4 +1,4 @@
-package practice;
+package practice.orm;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;

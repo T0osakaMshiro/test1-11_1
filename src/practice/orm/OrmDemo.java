@@ -1,4 +1,4 @@
-package practice;
+package practice.orm;
 
 public class OrmDemo {
         public static void main(String[] args){

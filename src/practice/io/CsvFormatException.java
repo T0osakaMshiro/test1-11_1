@@ -1,4 +1,4 @@
-package practice;
+package practice.io;
 
 public class CsvFormatException extends Exception{
 

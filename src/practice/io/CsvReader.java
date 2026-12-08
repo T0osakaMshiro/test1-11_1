@@ -1,4 +1,4 @@
-package practice;
+package practice.io;
 
 import java.io.BufferedReader;
 import java.io.IOException;

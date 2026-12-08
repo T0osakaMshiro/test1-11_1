@@ -1,4 +1,4 @@
-package practice;
+package practice.collections;
 
 public class Pair<A,B> {
         private final A a;
